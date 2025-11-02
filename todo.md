@@ -1,0 +1,4 @@
+- [ ] Crear app.py con aplicación Flask básica
+- [ ] Crear requirements.txt con dependencias
+- [ ] Crear estructura de carpetas (static y templates)
+- [ ] Verificar estructura del proyecto

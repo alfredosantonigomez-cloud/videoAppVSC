@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VideoApp - Lista de Videos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="#" class="navbar-brand">VideoApp</a>
+            <div class="navbar-actions">
+                <button class="btn btn-login">Iniciar Sesión</button>
+                <button class="btn btn-register">Registrarse</button>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Main content -->
+    <div class="container">
+        <header class="main-header">
+            <h1 class="main-title">Videos Populares</h1>
+            <p class="main-subtitle">Descubre los videos más vistos de la plataforma</p>
+        </header>
+        
+        <!-- Search and Sort Form -->
+        <div class="search-sort-container">
+            <form method="GET" class="search-form">
+                <div class="search-input-group">
+                    <input type="text" 
+                           name="q" 
+                           value="{{ search_query }}" 
+                           placeholder="Buscar videos..." 
+                           class="search-input">
+                    <input type="hidden" name="sort_by" value="{{ sort_by }}">
+                    <button type="submit" class="search-btn">🔍 Buscar</button>
+                </div>
+            </form>
+            
+            <div class="sort-options">
+                <span class="sort-label">Ordenar por:</span>
+                <div class="sort-buttons">
+                    {% if sort_by == 'date' %}
+                        <a href="?q={{ search_query }}&sort_by=date" class="sort-btn active">📅 Fecha</a>
+                    {% else %}
+                        <a href="?q={{ search_query }}&sort_by=date" class="sort-btn">📅 Fecha</a>
+                    {% endif %}
+                    
+                    {% if sort_by == 'views' %}
+                        <a href="?q={{ search_query }}&sort_by=views" class="sort-btn active">👁️ Vistas</a>
+                    {% else %}
+                        <a href="?q={{ search_query }}&sort_by=views" class="sort-btn">👁️ Vistas</a>
+                    {% endif %}
+                    
+                    {% if not sort_by %}
+                        <a href="?q={{ search_query }}" class="sort-btn">🔄 Normal</a>
+                    {% else %}
+                        <a href="?q={{ search_query }}" class="sort-btn">🔄 Normal</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        
+        {% if videos %}
+        <div class="videos-grid">
+            {% for video in videos %}
+            <div class="video-card">
+                <img src="{{ video.thumbnail_url }}" 
+                     alt="{{ video.title }}" 
+                     class="video-thumbnail">
+                <div class="video-content">
+                    <h3 class="video-title">{{ video.title }}</h3>
+                    <div class="video-views">
+                        <span>👁️</span>
+                        <span>{{ video.views }} visualizaciones</span>
+                    </div>
+                    <div class="video-actions">
+                        <button class="action-btn btn-like">
+                            <span>👍</span>
+                            <span>Like</span>
+                        </button>
+                        <button class="action-btn btn-comments">
+                            <span>💬</span>
+                            <span>Comentarios</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <h2>No hay videos disponibles</h2>
+            <p>Actualmente no tenemos videos para mostrar.</p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
